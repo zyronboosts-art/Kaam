@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Horizon MP | Terms of Service</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #16002b;
+      --bg-card: rgba(130, 0, 230, 0.25);
+      --accent: #c08bff;
+      --accent-light: #e3c0ff;
+      --text: #f5f5f5;
+    }
+
+    * {margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+    body {
+      background: var(--bg-dark);
+      color: var(--text);
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+      perspective: 1000px;
+    }
+
+    /* Background Particles */
+    #particles {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0; left: 0;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: radial-gradient(circle, rgba(210,160,255,0.9), transparent);
+      border-radius: 50%;
+      animation: float 15s linear infinite;
+    }
+
+    @keyframes float {
+      from { transform: translateY(0) rotate(0deg); opacity: 1; }
+      to { transform: translateY(-200vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Glow Shadow */
+    .glow {
+      position: fixed;
+      top: 0; left: 0;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,140,255,0.4), transparent 70%);
+      pointer-events: none;
+      filter: blur(120px);
+      mix-blend-mode: lighten;
+      transform: translate(-50%, -50%);
+      z-index: 0;
+      animation: pulse 6s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.6; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+
+    /* Navbar */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background: rgba(255,255,255,0.03);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      width: 45px;
+      height: 45px;
+      border-radius: 10px;
+      object-fit: cover;
+      box-shadow: 0 0 10px rgba(160,55,255,0.5);
+      animation: pulse 6s ease-in-out infinite;
+      transition: transform 0.3s ease;
+    }
+
+    .logo:hover {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    header h2 { color: var(--accent-light); font-weight: 700; }
+
+    nav a {
+      position: relative;
+      color: #ddd;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: var(--accent-light);
+      transition: width 0.3s ease;
+      border-radius: 2px;
+    }
+
+    nav a:hover { color: var(--accent-light); }
+    nav a:hover::after { width: 100%; }
+
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.2s;
+      margin-left: 10px;
+    }
+    .btn:hover { background: var(--accent-light); }
+
+    main { max-width: 900px; margin: 60px auto; padding: 0 20px; position: relative; z-index: 1; }
+    h1 { font-size: 1.8rem; color: var(--accent-light); margin-bottom: 25px; }
+
+    /* Accordions */
+    .accordion {
+      background: var(--bg-card);
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.05);
+      box-shadow: 0 10px 25px rgba(160,55,255,0.3);
+      margin-bottom: 15px;
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      transform-style: preserve-3d;
+      transition: all 0.4s ease;
+      position: relative;
+    }
+
+    .accordion::before {
+      content: "";
+      position: absolute;
+      top: -100%;
+      left: -100%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(120deg, transparent 40%, rgba(255,255,255,0.25) 50%, transparent 60%);
+      transform: translateX(-100%) rotate(25deg);
+      transition: transform 0.8s ease;
+      pointer-events: none;
+    }
+
+    .accordion:hover::before { transform: translateX(100%) rotate(25deg); }
+    .accordion:hover { transform: rotateY(3deg) rotateX(-2deg) scale(1.02); box-shadow: 0 20px 45px rgba(160,55,255,0.5); }
+
+    .accordion-header {
+      cursor: pointer;
+      padding: 16px 20px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--accent-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.3s;
+    }
+    .accordion-header:hover { background: rgba(200,120,255,0.15); }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      padding: 0 20px;
+    }
+    .accordion.active .accordion-content { max-height: 1200px; padding: 20px; }
+
+    .accordion-content p { font-size: 0.95rem; color: #ddd; margin-bottom: 10px; line-height: 1.6; }
+    .accordion-content b { color: var(--accent-light); }
+
+    .arrow { transition: transform 0.3s; }
+    .accordion.active .arrow { transform: rotate(180deg); }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #aaa;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      margin-top: 50px;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Particles -->
+  <div id="particles"></div>
+  <!-- Glow -->
+  <div class="glow" id="glow"></div>
+
+  <!-- Navbar -->
+  <header>
+    <div class="logo-container">
+      <img src="assets/logo.gif" alt="Horizon MP Logo" class="logo" />
+      <h2>Horizon MP</h2>
+    </div>
+    <nav>
+      <a href="index.html">Main</a>
+      <a href="terms.html">TOS</a>
+    </nav>
+    <div>
+      <a href="https://horizonmp.site" class="btn" target="_blank">horizonmp.site</a>
+      <a href="https://discord.gg/horizonmp" class="btn" target="_blank">Discord</a>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main>
+    <h1>Terms of Service</h1>
+
+    <div class="accordion">
+      <div class="accordion-header">
+        <span>Server Terms</span><span class="arrow">▼</span>
+      </div>
+      <div class="accordion-content">
+        <p><b>General Terms</b><br>
+        Staff reserve the right to choose the appropriate action based on the severity of the offense made.<br>
+        NSFW is not permitted and will result in an immediate ban.<br>
+        Disrespect of any kind will not be tolerated.<br>
+        No Drama is allowed.<br>
+        No spamming allowed in channels or staff's DMs.<br>
+        Be patient when waiting for a response.<br>
+        No begging permitted.</p>
+        <p><b>Advertisements & Promotions</b><br>
+        Any form of advertisements to other servers or platforms (including Telegram) is not allowed.<br>
+        Only slot owners are allowed to promote their products.</p>
+        <p><b>Copying</b><br>
+        Stealing themes, embed designs, terms, bots, etc. will result in an immediate ban.</p>
+        <p><b>Refunds</b><br>
+        All payments are final. No refunds after the payment has been sent.<br>
+        If a product has defects, you may receive a refund if the issue cannot be fixed or replaced.</p>
+        <p><b>Raids</b><br>
+        We do not support raids, spamming, or any similar methods.<br>
+        Attempting to raid our or any other server results in an immediate ban.</p>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header"><span>Slot Terms</span><span class="arrow">▼</span></div>
+      <div class="accordion-content">
+        <p><b>General</b><br>
+        Pings reset daily at 12 AM GMT.<br>
+        Exceeding ping limits, flooding, inactivity, slot sharing, etc. may result in revocation.<br>
+        Slot positions can change depending on payment.<br>
+        Ban evasion = termination.<br>
+        Members must follow Server Terms.</p>
+        <p><b>Refunds & Compensations</b><br>
+        Underpayments adjust slot coverage; remaining credit stored.<br>
+        Purchases final; compensation given for downtime.</p>
+        <p><b>Scamming</b><br>
+        Any scam or unethical behavior = revoke & ban.<br>
+        Scammer/DWC flagged = instant consequence.</p>
+        <p><b>MM Refusal</b><br>
+        Trusted MM required when requested.<br>
+        No excuses like “too low”, “auto-buy only”, etc.</p>
+        <p><b>Reports</b><br>
+        Weekly/Monthly owners: 3 reports. Lifetime: 5 reports.<br>
+        12h response window; slot may be held during review.</p>
+        <p><b>Advertisements</b><br>
+        External ads disallowed unless buyer asks.<br>
+        GFX designers must blur invite links in samples.</p>
+        <p><b>Recoveries</b><br>
+        72h to rejoin via new invite if taken down; failure = slot loss.</p>
+        <p><b>Autobuy</b><br>
+        Must use autobuy sites for delivery; misleading stock claims banned.</p>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header"><span>Middleman Terms</span><span class="arrow">▼</span></div>
+      <div class="accordion-content"><p>-<br>-</p></div>
+    </div>
+  </main>
+
+  <footer>© 2025 Horizon MP. All rights reserved.</footer>
+
+  <script>
+    const glow=document.getElementById('glow');
+    document.addEventListener('mousemove',e=>{
+      glow.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;
+    });
+
+    const container=document.getElementById('particles');
+    for(let i=0;i<60;i++){
+      const p=document.createElement('div');
+      p.className='particle';
+      p.style.left=Math.random()*100+'%';
+      p.style.top=Math.random()*100+'%';
+      p.style.animationDuration=10+Math.random()*10+'s';
+      p.style.opacity=Math.random();
+      p.style.transform=`scale(${0.5+Math.random()})`;
+      container.appendChild(p);
+    }
+
+    document.querySelectorAll('.accordion-header').forEach(header=>{
+      header.addEventListener('click',()=>{
+        header.parentElement.classList.toggle('active');
+      });
+    });
+
+    const cards=document.querySelectorAll('.accordion');
+    document.addEventListener('mousemove',e=>{
+      const x=(window.innerWidth/2-e.pageX)/40;
+      const y=(window.innerHeight/2-e.pageY)/40;
+      cards.forEach(card=>{
+        card.style.transform=`rotateY(${x}deg) rotateX(${y}deg) scale(1.02)`;
+      });
+    });
+    document.addEventListener('mouseleave',()=>{
+      cards.forEach(card=>card.style.transform='rotateY(0deg) rotateX(0deg) scale(1)');
+    });
+  </script>
+</body>
+</html>
